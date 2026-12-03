@@ -40,7 +40,7 @@ public class Item : MonoBehaviour
         }
     }
 
-    //공격 부분 상속화
+    //자식 클래스에서 구현할 자동 공격 메서드
     virtual public void AutoAttack()
     {
 
