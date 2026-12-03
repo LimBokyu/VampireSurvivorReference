@@ -54,12 +54,13 @@ public class GrenadeProjectile : MonoBehaviour
 
     private void MovingGrenade()
     {
+        //설정한 flyingDistance 만큼 이동
         float deltaDistance = 0f;
         deltaDistance += moveSpeed * Time.deltaTime;
         moveDistance += deltaDistance;
         transform.position += transform.forward * deltaDistance;
 
-
+        //설정한 flyingDistance 만큼 이동시 state를 Explosion으로 변경하고 폭발 함수를 실행
         if(flyingDistance <= moveDistance)
         {
             state = GrenadeState.explosion;
@@ -69,12 +70,14 @@ public class GrenadeProjectile : MonoBehaviour
 
     private void Explosion()
     {
+        //범위 내의 enemyLayer를 가진 Collider를 체크
         Collider[] col = 
             Physics.OverlapSphere(
                 transform.position, 
                 explosionRange, 
                 enemyLayer);
 
+        //체크된 Collider를 가지고 있는 enemy에게 데미지를 입힘
         foreach(Collider c in col)
         {
             EnemyController enemy = c.GetComponentInParent<EnemyController>();
@@ -84,9 +87,11 @@ public class GrenadeProjectile : MonoBehaviour
             }
         }
 
+        //이 오브젝트를 파괴 <- 이후 오브젝트 풀로 변경할 예정 <임시 구현>
         Destroy(gameObject);
     }
 
+    //itemLevel에 따른 데미지 변경
     public void GetItemLevel(int itemLevel)
     {
         switch (itemLevel)

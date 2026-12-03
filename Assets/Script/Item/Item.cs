@@ -23,11 +23,15 @@ public class Item : MonoBehaviour
         UpdateAutoAttack();
     }
 
+    //자동 공격 로직
     virtual public void UpdateAutoAttack()
     {
+        //자동 공격이 활성화 된 상태가 아니라면 반환
         if (!isAutoAttack)
             return;
 
+        //공격 타이머에 델타타임추가
+        //공격 타이머가 공격 주기 보다 커 졌을 경우 공격 실행 및 공격 타이머 초기화
         attackTimer += Time.deltaTime;
         if(attackTimer >= attackInterval)
         {
@@ -36,17 +40,20 @@ public class Item : MonoBehaviour
         }
     }
 
+    //공격 부분 상속화
     virtual public void AutoAttack()
     {
 
     }
 
+    //자동 공격 시작
     virtual public void StartAutoAttack()
     {
         isAutoAttack = true;
         attackTimer = 0f;
     }
 
+    //레벨 업
     public void LevelUp()
     {
         if(itemLevel < maxItemLevel)
@@ -55,6 +62,7 @@ public class Item : MonoBehaviour
         }
     }
 
+    
     public string GetItemName()
     { return itemName; }
 

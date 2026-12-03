@@ -10,6 +10,7 @@ public class Grenade : Item
 
     int dirNum = 0;
 
+    //레벨 별 공격 구현
     override public void AutoAttack()
     {
         switch (itemLevel)
@@ -116,18 +117,24 @@ public class Grenade : Item
         NextDirectionNumber();
     }
 
+    //8방향 공격
     private void AttackLevel5()
     {
         SpawnGrenade(Vector3.forward);
         SpawnGrenade(Vector3.right);
         SpawnGrenade(Vector3.back);
         SpawnGrenade(Vector3.left);
-        SpawnGrenade(new Vector3( 1,  0,  1));
-        SpawnGrenade(new Vector3(-1,  0,  1));
-        SpawnGrenade(new Vector3( 1,  0, -1));
-        SpawnGrenade(new Vector3(-1,  0, -1));
+
+        for(int x = -1; x <= 1; x += 2)
+        {
+            for (int z = -1; z <= 1; z += 2)
+            {
+                SpawnGrenade(new Vector3(x, 0, z));
+            }
+        }
     }
 
+    //발사 방향 지정
     private void NextDirectionNumber()
     {
         dirNum++;
@@ -139,6 +146,7 @@ public class Grenade : Item
 
     private void SpawnGrenade(Vector3 dir)
     {
+        //오브젝트 풀 미적용 임시구현
         GameObject go = Instantiate(grenade, this.transform.position, grenade.transform.rotation);
         GrenadeProjectile gp = go.GetComponent<GrenadeProjectile>();
         gp.GetItemLevel(itemLevel);
