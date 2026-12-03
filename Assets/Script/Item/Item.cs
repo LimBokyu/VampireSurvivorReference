@@ -68,7 +68,6 @@ public class Item : MonoBehaviour
         }
     }
 
-    
     public string GetItemName()
     { return itemName; }
 

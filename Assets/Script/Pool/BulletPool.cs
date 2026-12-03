@@ -11,7 +11,7 @@ public class BulletPool : MonoBehaviour
     private GameObject bullet;
 
     [SerializeField]
-    private Transform bulletParent;
+    private Transform objectParent;
 
     private List<GameObject> bulletList = new List<GameObject>();
 
@@ -27,7 +27,7 @@ public class BulletPool : MonoBehaviour
     {
         for(int i=0; i<listSize; i++)
         {
-            GameObject go = Instantiate(bullet, bulletParent);
+            GameObject go = Instantiate(bullet, objectParent);
             bulletList.Add(go);
             go.GetComponent<Bullet>().SettingPool(this);
             go.SetActive(false);
@@ -45,7 +45,7 @@ public class BulletPool : MonoBehaviour
             }
         }
 
-        GameObject go = Instantiate(bullet, bulletParent);
+        GameObject go = Instantiate(bullet, objectParent);
         bulletList.Add(go);
         go.GetComponent<Bullet>().SettingPool(this);
         return go;
@@ -55,5 +55,10 @@ public class BulletPool : MonoBehaviour
     public void ReturnObject(GameObject returnObject)
     {
         returnObject.SetActive(false);
+    }
+
+    public Transform ReturnObjectPoolParent()
+    {
+        return objectParent;
     }
 }

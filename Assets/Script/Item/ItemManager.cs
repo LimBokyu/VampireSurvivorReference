@@ -11,12 +11,19 @@ public class ItemManager : MonoBehaviour
     [SerializeField]
     private GameObject grenade;
 
+    [SerializeField]
+    private GameObject pistol;
+
     private Item item;
+    private Item temp;
     private void Awake()
     {
         DefaultList();
-        GameObject go = Instantiate(grenade);
+        GameObject go = Instantiate(grenade,gameObject.transform);
+        GameObject p = Instantiate(pistol, gameObject.transform);
         item = go.GetComponent<Item>();
+        temp = p.GetComponent<Item>();
+        LevelUpItem(temp);
     }
 
     private void Update()
@@ -24,6 +31,7 @@ public class ItemManager : MonoBehaviour
         if(Input.GetKeyDown(KeyCode.G))
         {
             LevelUpItem(item);
+            LevelUpItem(temp);
         }
     }
 

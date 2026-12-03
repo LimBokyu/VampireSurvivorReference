@@ -35,12 +35,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private int exp;
     [SerializeField] private int level;
     [SerializeField] private int maxEXP;
-
-    [SerializeField] private int damage;
-    [SerializeField] private float attackCoolTime;
     [SerializeField] private int hp;
     private int maxhp;
-    [SerializeField] private int pierceCount;
 
     private void Awake()
     {
@@ -64,9 +60,6 @@ public class PlayerController : MonoBehaviour
 
         hp = 100;
         maxhp = 100;
-        damage = 10;
-        attackCoolTime = 1f;
-        pierceCount = 3;
 
         SetEXPUI();
     }
@@ -167,16 +160,6 @@ public class PlayerController : MonoBehaviour
     private void GetMousePosition()
     {
     }
-
-    public int GetPlayerAttackDamage()
-    {
-        return damage;
-    }
-
-    public int GetPlayerPierceCount()
-    {
-        return pierceCount;
-    }
     
     public void ControlRestored()
     {
@@ -185,11 +168,11 @@ public class PlayerController : MonoBehaviour
 
     public void PlayerGetReward(RewardStatus status)
     {
-        damage += status.GetDamage();
-        hp += status.GetHP();
-        maxhp += status.GetHP();
-        attackCoolTime -= status.GetAttackCoolTime();
-        pierceCount += status.GetPierceCount();
+        //damage += status.GetDamage();
+        //hp += status.GetHP();
+        //maxhp += status.GetHP();
+        //attackCoolTime -= status.GetAttackCoolTime();
+        //pierceCount += status.GetPierceCount();
             
         //autoAttack.ChangeCoolTime(attackCoolTime);
     }
