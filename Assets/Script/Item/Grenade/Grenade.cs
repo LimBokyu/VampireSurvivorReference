@@ -10,6 +10,13 @@ public class Grenade : Item
 
     int dirNum = 0;
 
+    //테스트용
+    private void Awake()
+    {
+        //itemLevel = 1;
+        //StartAutoAttack();
+    }
+
     //레벨 별 공격 구현
     override public void AutoAttack()
     {

@@ -8,9 +8,23 @@ public class ItemManager : MonoBehaviour
     private List<Item> itemList;
     private int listSize = 6;
 
+    [SerializeField]
+    private GameObject grenade;
+
+    private Item item;
     private void Awake()
     {
         DefaultList();
+        GameObject go = Instantiate(grenade);
+        item = go.GetComponent<Item>();
+    }
+
+    private void Update()
+    {
+        if(Input.GetKeyDown(KeyCode.G))
+        {
+            LevelUpItem(item);
+        }
     }
 
     private void DefaultList()

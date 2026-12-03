@@ -191,6 +191,6 @@ public class PlayerController : MonoBehaviour
         attackCoolTime -= status.GetAttackCoolTime();
         pierceCount += status.GetPierceCount();
             
-        autoAttack.ChangeCoolTime(attackCoolTime);
+        //autoAttack.ChangeCoolTime(attackCoolTime);
     }
 }

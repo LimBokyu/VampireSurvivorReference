@@ -53,12 +53,18 @@ public class Item : MonoBehaviour
         attackTimer = 0f;
     }
 
+    virtual public void ChangeState()
+    {
+
+    }
+
     //레벨 업
     public void LevelUp()
     {
         if(itemLevel < maxItemLevel)
         {
             itemLevel += 1;
+            ChangeState();
         }
     }
 

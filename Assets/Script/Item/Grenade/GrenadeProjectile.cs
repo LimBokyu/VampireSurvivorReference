@@ -13,7 +13,7 @@ public class GrenadeProjectile : MonoBehaviour
     private int damage;
 
     [SerializeField]
-    private Grenade grenade;
+    private GameObject explosion;
 
     [SerializeField]
     private float flyingDistance;
@@ -87,6 +87,8 @@ public class GrenadeProjectile : MonoBehaviour
             }
         }
 
+        Instantiate(explosion, transform.position, transform.rotation);
+
         //이 오브젝트를 파괴 <- 이후 오브젝트 풀로 변경할 예정 <임시 구현>
         Destroy(gameObject);
     }
@@ -112,4 +114,11 @@ public class GrenadeProjectile : MonoBehaviour
         }
 
     }
+    
+    //테스트용
+    //private void OnDrawGizmos()
+    //{
+    //    Gizmos.color = Color.red;
+    //    Gizmos.DrawWireSphere(transform.position, explosionRange);
+    //}
 }

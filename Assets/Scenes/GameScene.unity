@@ -4902,6 +4902,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2996340314967954706, guid: d7d89096dc1786347ae86538dcf40aac, type: 3}
   m_PrefabInstance: {fileID: 2996340316510610783}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1544761422
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544761420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63ba2793f21b5f84daaf862cd610e9d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  grenade: {fileID: 9165457914416228244, guid: 0c32494e25f443c49a28043dcd1548e4, type: 3}
 --- !u!1 &1576909169
 GameObject:
   m_ObjectHideFlags: 0
@@ -5413,6 +5426,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a53dc1cf54fa55e48992e284bdf88023, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sfxSource: {fileID: 0}
+  bgmSource: {fileID: 0}
   sfxVolume: 0
   bgmVolume: 0
   sfxSlider: {fileID: 0}
