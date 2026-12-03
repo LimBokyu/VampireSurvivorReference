@@ -7,21 +7,33 @@ public class Item : MonoBehaviour
 {
     protected int itemLevel = 0;
     private int maxItemLevel = 5;
+
+    [SerializeField]
+    private float attackInterval = 2.0f;
+
+    private float attackTimer = 0f;
+
+    private bool isAutoAttack = false;
     
     [SerializeField]
     private string itemName;
 
     private void Update()
     {
-        if (itemLevel == 0)
-            return;
-
-
+        UpdateAutoAttack();
     }
 
     virtual public void UpdateAutoAttack()
     {
+        if (!isAutoAttack)
+            return;
 
+        attackTimer += Time.deltaTime;
+        if(attackTimer >= attackInterval)
+        {
+            AutoAttack();
+            attackTimer = 0f;
+        }
     }
 
     virtual public void AutoAttack()
@@ -31,7 +43,8 @@ public class Item : MonoBehaviour
 
     virtual public void StartAutoAttack()
     {
-
+        isAutoAttack = true;
+        attackTimer = 0f;
     }
 
     public void LevelUp()

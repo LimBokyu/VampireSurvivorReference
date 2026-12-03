@@ -10,17 +10,40 @@ public class ItemManager : MonoBehaviour
 
     private void Awake()
     {
-        //GameManager.Instance.GetItemManager();
+        DefaultList();
     }
 
-    private void LevelUpItem(Item item)
+    private void DefaultList()
     {
-        for(int index =0; index<listSize; index++)
+        itemList = new List<Item>(listSize);
+    }
+
+    public void LevelUpItem(Item item)
+    {
+        if (item == null)
+            return;
+
+        Item ownedItem = itemList.Find(n => n == item);
+
+        if(ownedItem == null)
         {
-            if(itemList[index] == item)
-            {
-                item.LevelUp();
-            }
-        }    
+            AddItemList(item);
+        }
+        else
+        {
+            UpdateItemLevel(ownedItem);
+        }
+    }
+
+    private void AddItemList(Item item)
+    {
+        itemList.Add(item);
+        item.LevelUp();
+        item.StartAutoAttack();
+    }
+
+    private void UpdateItemLevel(Item item)
+    {
+        item.LevelUp();
     }
 }

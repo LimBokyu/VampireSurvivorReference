@@ -54,8 +54,12 @@ public class GrenadeProjectile : MonoBehaviour
 
     private void MovingGrenade()
     {
-        moveDistance += moveSpeed * Time.deltaTime;
-        transform.position += transform.forward * moveDistance;
+        float deltaDistance = 0f;
+        deltaDistance += moveSpeed * Time.deltaTime;
+        moveDistance += deltaDistance;
+        transform.position += transform.forward * deltaDistance;
+
+
         if(flyingDistance <= moveDistance)
         {
             state = GrenadeState.explosion;

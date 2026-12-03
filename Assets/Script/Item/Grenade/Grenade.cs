@@ -10,12 +10,7 @@ public class Grenade : Item
 
     int dirNum = 0;
 
-    public override void AutoAttack()
-    {
-        
-    }
-
-    override public void StartAutoAttack()
+    override public void AutoAttack()
     {
         switch (itemLevel)
         {
@@ -145,6 +140,8 @@ public class Grenade : Item
     private void SpawnGrenade(Vector3 dir)
     {
         GameObject go = Instantiate(grenade, this.transform.position, grenade.transform.rotation);
+        GrenadeProjectile gp = go.GetComponent<GrenadeProjectile>();
+        gp.GetItemLevel(itemLevel);
         go.transform.forward = dir.normalized;
     }
 }
