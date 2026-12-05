@@ -44,8 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e885ea470ed38046a152c31b536b5d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  attackInterval: 1
-  itemName: Pistol
+  itemData: {fileID: 11400000, guid: 85e3635ca82e88b4fbed8a5c19a408d7, type: 2}
   enemyMask:
     serializedVersion: 2
     m_Bits: 512

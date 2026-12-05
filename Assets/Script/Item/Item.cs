@@ -1,26 +1,38 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Item : MonoBehaviour
 {
     protected int itemLevel = 0;
-    private int maxItemLevel = 5;
+    private const int maxItemLevel = 5;
 
     [SerializeField]
-    private float attackInterval = 2.0f;
+    private ItemData itemData;
+
+    private string itemName;
+
+    private float attackInterval;
 
     private float attackTimer = 0f;
 
     private bool isAutoAttack = false;
-    
-    [SerializeField]
-    private string itemName;
+   
+
+    private void Awake()
+    {
+        SettingItemData();
+    }
 
     private void Update()
     {
         UpdateAutoAttack();
+    }
+
+    private void SettingItemData()
+    {
+        if (itemData == null)
+            return;
+        itemName = itemData.itemName;
+        attackInterval = itemData.attackInterval;
     }
 
     //자동 공격 로직
@@ -58,6 +70,16 @@ public class Item : MonoBehaviour
 
     }
 
+    public ItemData GetItemData()
+    {
+        return itemData;
+    }
+
+    public bool isMaxLevel()
+    {
+        return itemLevel >= maxItemLevel;
+    }
+
     //레벨 업
     public void LevelUp()
     {
@@ -65,8 +87,14 @@ public class Item : MonoBehaviour
         {
             itemLevel += 1;
             ChangeState();
+            if(itemLevel == maxItemLevel)
+            {
+                //RewardManager에 자신을 제외하는 메서드 호출
+            }
         }
     }
+
+    
 
     public string GetItemName()
     { return itemName; }

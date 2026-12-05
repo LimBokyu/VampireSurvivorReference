@@ -44,8 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 141b10e9d7311e44986f83faba12cf62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  attackInterval: 1.5
-  itemName: ChainLightning
+  itemData: {fileID: 11400000, guid: 9d9c1cf3c9416d84b875dac6133f5a1b, type: 2}
   lightningEffectPrefab: {fileID: 2107178007960928972, guid: fb4a9a426e3391d4291a5d26ff026497, type: 3}
   enemyMask:
     serializedVersion: 2

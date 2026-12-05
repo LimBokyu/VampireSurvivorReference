@@ -44,6 +44,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 037e11331e7bc7b49843b8dfd6934797, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  attackInterval: 2
-  itemName: Grenade
+  itemData: {fileID: 11400000, guid: f265738201a317a43b7e0de2a77042e8, type: 2}
   grenade: {fileID: 7209417620919649187, guid: e87710efb2e056e469bd61cc8e2b82b5, type: 3}
