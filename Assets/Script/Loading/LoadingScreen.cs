@@ -73,7 +73,7 @@ public class LoadingScreen : MonoBehaviour
         loadingBar.SetActive(false);
         fadeAnimator.Play("FadeIn");
         loadScene = null;
-        GameManager.Instance.UpdateRewardList();
         GameManager.Instance.SetRewardList();
+        GameManager.Instance.UpdateRewardList();
     }
 }

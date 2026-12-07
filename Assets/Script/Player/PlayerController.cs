@@ -20,6 +20,7 @@ public class PlayerController : MonoBehaviour
     private PlayerAutoAttack autoAttack = null;
 
     private CharacterController controller = null;
+    private ItemManager itemManager = null;  
 
     private PlayerState state;
     private Vector3 mousePos;
@@ -36,6 +37,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private int level;
     [SerializeField] private int maxEXP;
     [SerializeField] private int hp;
+    [SerializeField] private float reduceDamage;
+    [SerializeField] private int defense;
+
     private int maxhp;
 
     private void Awake()
@@ -46,8 +50,10 @@ public class PlayerController : MonoBehaviour
         anim = GetComponentInChildren<Animator>();
         autoAttack = GetComponent<PlayerAutoAttack>();
         controller = GetComponent<CharacterController>();
+        itemManager = GetComponent<ItemManager>();
 
         GameManager.Instance.SetPlayerController(this);
+        GameManager.Instance.SetItemManager(itemManager);
 
         SetDefault();
     }
@@ -60,7 +66,8 @@ public class PlayerController : MonoBehaviour
 
         hp = 100;
         maxhp = 100;
-
+        reduceDamage = 0;
+        defense = 0;
         SetEXPUI();
     }
 
@@ -93,10 +100,17 @@ public class PlayerController : MonoBehaviour
 
     public void PlayerGetDamaged(int damaged)
     {
-        hp -= damaged;
+        damaged -= defense;
+
+        int finalDamage = (int)(Mathf.Max(0, damaged - defense) * (1f - reduceDamage / 100f));
+
+        hp -= finalDamage;
+
         if (hp <= 0)
             PlayerDead();
     }
+
+
     private void Update()
     {
         if (banControl == true)
@@ -166,14 +180,17 @@ public class PlayerController : MonoBehaviour
         banControl = false;
     }
 
+    public ItemManager GetItemManager()
+    {
+        return itemManager;
+    }
+
     public void PlayerGetReward(RewardStatus status)
     {
-        //damage += status.GetDamage();
-        //hp += status.GetHP();
-        //maxhp += status.GetHP();
-        //attackCoolTime -= status.GetAttackCoolTime();
-        //pierceCount += status.GetPierceCount();
-            
-        //autoAttack.ChangeCoolTime(attackCoolTime);
+        hp += status.GetHP();
+        maxhp += status.GetHP();
+        moveSpeed += status.GetMoveSpeed();
+        defense += status.GetDefense();
+        reduceDamage += status.GetReduceDamage();
     }
 }

@@ -4,21 +4,17 @@ using UnityEngine;
 
 public class RewardStatus
 { 
-    private int damage;
     private int hp;
-    private float attackCoolTime;
-    private int pierceCount;
-    public RewardStatus(int damage, int hp, float attackCoolTime, int pierce)
-    {
-        this.damage = damage;
-        this.hp = hp;
-        this.attackCoolTime = attackCoolTime;
-        pierceCount = pierce;
-    }
+    private float moveSpeed;
+    private float reduceDamage;
+    private int defense;
 
-    public int GetDamage()
+    public RewardStatus(int hp, float moveSpeed, float reduceDamage, int defense)
     {
-        return damage;
+        this.hp = hp;
+        this.moveSpeed = moveSpeed;
+        this.reduceDamage = reduceDamage;
+        this.defense = defense;
     }
 
     public int GetHP()
@@ -26,14 +22,18 @@ public class RewardStatus
         return hp;
     }
 
-    public float GetAttackCoolTime()
+    public float GetMoveSpeed()
     {
-        return attackCoolTime;
+        return moveSpeed;
     }
 
-    public int GetPierceCount()
+    public float GetReduceDamage()
     {
-        return pierceCount; 
+        return reduceDamage;
     }
 
+    public int GetDefense()
+    {
+        return defense;
+    }
 }

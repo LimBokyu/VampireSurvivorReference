@@ -119,6 +119,11 @@ public class GameManager : MonoBehaviour
         rewardManager.RewardListSetting();
     }
 
+    public void SetItemManager(ItemManager manager)
+    {
+        rewardManager.SetItemManager(manager);
+    }
+
     public void UpdateRewardList()
     {
         rewardList.UpdateList();

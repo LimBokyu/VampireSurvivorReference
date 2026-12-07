@@ -14,6 +14,8 @@ public class RewardCard : MonoBehaviour
 
     private RewardStatus rewardStatus = null;
 
+    private Reward rewardData;
+
     private Color rewardColor = Color.white;
 
     [SerializeField]
@@ -29,6 +31,7 @@ public class RewardCard : MonoBehaviour
 
     public void GetReward(Reward reward)
     {
+        rewardData = reward;
         rewardName.text = reward.GetTitle();
         rewardOption.text = reward.GetRewardText();
         rewardStatus = reward.GetStatus();
@@ -50,7 +53,18 @@ public class RewardCard : MonoBehaviour
 
     public void TakeReward()
     {
-        GameManager.Instance.GetPlayer().PlayerGetReward(rewardStatus);
+        switch (rewardData.GetRewardType())
+        {
+            case RewardType.Status:
+                GameManager.Instance.GetPlayer().PlayerGetReward(rewardStatus);
+                break;
+            case RewardType.Item:
+                ItemManager item = GameManager.Instance.GetPlayer().GetItemManager();
+                item.GetItem(rewardData.GetItemData().itemPrefab);
+                break;
+        }
+
+        
         GameManager.Instance.RewardSelect();
     }
 

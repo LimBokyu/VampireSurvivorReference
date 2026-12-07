@@ -10,6 +10,8 @@ public class RewardManager : MonoBehaviour
     [SerializeField]
     private RewardList rewardList;
 
+    private ItemManager itemManager;
+
     [SerializeField]
     private List<Reward> lowLevelRewards;
 
@@ -46,12 +48,19 @@ public class RewardManager : MonoBehaviour
         highLevelRewards = new List<Reward>();
     }
 
+    public void SetItemManager(ItemManager manager)
+    {
+        itemManager = manager;
+    }
+
     public void RewardListSetting()
     {
+        rewardCards.Clear();
         rewardCards.Add(leftReward);
         rewardCards.Add(middleReward);
         rewardCards.Add(rightReward);
 
+        rewards.Clear();
         rewards.Add(left);
         rewards.Add(middle);
         rewards.Add(right);

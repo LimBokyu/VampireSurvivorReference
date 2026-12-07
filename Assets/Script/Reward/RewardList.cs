@@ -6,6 +6,9 @@ using UnityEngine;
 public class RewardList : MonoBehaviour
 {
     [SerializeField]
+    private ItemData pistolData;
+
+    [SerializeField]
     private List<Reward> lowLevelRewards = new List<Reward>();
 
     [SerializeField]
@@ -36,21 +39,23 @@ public class RewardList : MonoBehaviour
 
     private void SetLowLevelRewardList()
     {
-        lowLevelRewards.Add(new Reward("Attack Up!", "Damage + 5", 1, new RewardStatus(5, 0, 0f,0)));
-        lowLevelRewards.Add(new Reward("Faster Attack", "FasterCoolTime - 0.2s", 1, new RewardStatus(0, 0, 0.2f, 0)));
-        lowLevelRewards.Add(new Reward("HP Plus", "HP + 30", 1, new RewardStatus(0, 30, 0f, 0)));
-        lowLevelRewards.Add(new Reward("Pierce Up!", "Enemy Pierce + 1", 1 ,new RewardStatus(0, 0, 0, 1)));
+        lowLevelRewards.Add(new Reward(RewardType.Status,"Move Faster",    "MoveSpeed + 10",          1, new RewardStatus(0,  0.1f, 0f, 0)));
+        lowLevelRewards.Add(new Reward(RewardType.Status,"HP Plus",        "HP + 20",                 1, new RewardStatus(20, 0f,  0f, 0)));
+        lowLevelRewards.Add(new Reward(RewardType.Status,"Defense Up",     "Player Defense + 5",      1, new RewardStatus(0,  0f,  0, 5)));
+        lowLevelRewards.Add(new Reward(RewardType.Item, "Pistol",          "탄환을 직선으로 발사하는 무기", 1, pistolData));
     }
 
     private void SetMiddleLevelRewardList()
     {
-        middleLevelRewards.Add(new Reward("Attack Double", "Damage + 10", 2, new RewardStatus(10, 0, 0f, 0)));
+        middleLevelRewards.Add(new Reward(RewardType.Status,"Move Faster+",   "MoveSpeed + 20",       2, new RewardStatus(0, 0.2f, 0f, 0)));
+        middleLevelRewards.Add(new Reward(RewardType.Status,"HP Plus+",       "HP + 20",              2, new RewardStatus(20, 0, 0f, 0)));
+        middleLevelRewards.Add(new Reward(RewardType.Status,"Defense Up+",    "Player Defense + 20",  2, new RewardStatus(0, 0, 0f, 20)));
     }
 
     private void SetHighLevelRewardList()
     {
-        highLevelRewards.Add(new Reward("High HP Up", "HP + 200", 3, new RewardStatus(0, 200, 0f, 0)));
-        highLevelRewards.Add(new Reward("Super Pierce", "Pierce Infinity", 3, new RewardStatus(0, 0, 0f, 999)));
+        highLevelRewards.Add(new Reward(RewardType.Status,"HP Plus++",   "HP + 200", 3, new RewardStatus(200, 0, 0f, 0)));
+        highLevelRewards.Add(new Reward(RewardType.Status,"금강불괴",     "입는 피해 10%감소", 3, new RewardStatus(0, 0, 10f, 0)));
     }
 
     public List<Reward> GetRewardCardList(int grade)

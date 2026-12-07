@@ -7833,6 +7833,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b83c160d2cc529b498660413ca94f170, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pistolData: {fileID: 11400000, guid: 85e3635ca82e88b4fbed8a5c19a408d7, type: 2}
 --- !u!114 &2133535545
 MonoBehaviour:
   m_ObjectHideFlags: 0
