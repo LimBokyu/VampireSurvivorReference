@@ -156,9 +156,12 @@ public class PlayerController : MonoBehaviour
         bool isMoving = moveVec.sqrMagnitude != 0f ? true : false;
         //Debug.Log(isMoving);
         anim.SetBool("isMoving", isMoving);
-        if(moveVec != Vector3.zero)
-            transform.forward = Vector3.Lerp(transform.forward, moveVec, 0.5f);
-
+        //if(moveVec != Vector3.zero)
+        //    transform.forward = Vector3.Lerp(transform.forward, moveVec, 0.5f);
+        if (moveVec.sqrMagnitude > 0.001f)
+        {
+            transform.forward = moveVec;
+        }
         //float maxSpeed = 10f;
         //if(rigid.velocity.magnitude > maxSpeed)
         //    rigid.velocity = rigid.velocity.normalized * maxSpeed;

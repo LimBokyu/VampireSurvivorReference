@@ -7834,6 +7834,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pistolData: {fileID: 11400000, guid: 85e3635ca82e88b4fbed8a5c19a408d7, type: 2}
+  grenadeData: {fileID: 11400000, guid: f265738201a317a43b7e0de2a77042e8, type: 2}
+  chainLightningData: {fileID: 11400000, guid: 9d9c1cf3c9416d84b875dac6133f5a1b, type: 2}
 --- !u!114 &2133535545
 MonoBehaviour:
   m_ObjectHideFlags: 0

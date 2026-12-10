@@ -5433,6 +5433,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b83c160d2cc529b498660413ca94f170, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pistolData: {fileID: 0}
 --- !u!114 &1702943100
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6789,6 +6790,10 @@ PrefabInstance:
       objectReference: {fileID: 3908219401765779113, guid: 7ca051f317670f749ae462e4aaf9b2ef, type: 3}
     - target: {fileID: 1544761422, guid: d7d89096dc1786347ae86538dcf40aac, type: 3}
       propertyPath: grenade
+      value: 
+      objectReference: {fileID: 1420591123185192449, guid: 85093f56314b35d45b2af66eb8f3b89f, type: 3}
+    - target: {fileID: 1544761422, guid: d7d89096dc1786347ae86538dcf40aac, type: 3}
+      propertyPath: startWeapon
       value: 
       objectReference: {fileID: 1420591123185192449, guid: 85093f56314b35d45b2af66eb8f3b89f, type: 3}
     - target: {fileID: 2996340314967954701, guid: d7d89096dc1786347ae86538dcf40aac, type: 3}

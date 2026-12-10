@@ -30,6 +30,8 @@ public class EnemyController : MonoBehaviour
 
     private int damage;
 
+    private bool isDead;
+
     [SerializeField]
     private HitFlash flash;
 
@@ -46,6 +48,7 @@ public class EnemyController : MonoBehaviour
     //적 세부사항 세팅 및 플레이어 위치 확인을 위한 플레이어 컨트롤러 참조 획득
     private void SettingDefault()
     {
+        isDead = false;
         anim = GetComponentInChildren<Animator>();
         SetEnemyValue();
         anim.SetBool("isMoving", true);
@@ -91,6 +94,8 @@ public class EnemyController : MonoBehaviour
     //적 데미지 처리
     public void GetDamaged(int damage)
     {
+        if (isDead || !gameObject.activeInHierarchy)
+            return;
         //적의 체력을 데미지 만큼 감소
         enemyVital -= damage;
 
@@ -122,6 +127,7 @@ public class EnemyController : MonoBehaviour
     //적 사망시 처리
     private void Dead()
     {
+        isDead = true;
         //랜덤으로 경험치 아이템 생성 확률 설정
         int random = Random.Range(0, 10);
 

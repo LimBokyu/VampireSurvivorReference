@@ -68,8 +68,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Damage + 5
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e1f0ad818360ecc49a855c95dc23f1f6, type: 2}
-  m_sharedMaterial: {fileID: -4058211506737734146, guid: e1f0ad818360ecc49a855c95dc23f1f6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 996be3006087c4f4f8158496d89c6eb1, type: 2}
+  m_sharedMaterial: {fileID: 7830250952424008323, guid: 996be3006087c4f4f8158496d89c6eb1, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -203,8 +203,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ATTACK UP!
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e1f0ad818360ecc49a855c95dc23f1f6, type: 2}
-  m_sharedMaterial: {fileID: -4058211506737734146, guid: e1f0ad818360ecc49a855c95dc23f1f6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 996be3006087c4f4f8158496d89c6eb1, type: 2}
+  m_sharedMaterial: {fileID: 7830250952424008323, guid: 996be3006087c4f4f8158496d89c6eb1, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -363,10 +363,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
+  m_fontSize: 32.75
   m_fontSizeBase: 24
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -602,7 +602,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.990566, g: 0.990566, b: 0.990566, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

@@ -11,10 +11,7 @@ public class ItemManager : MonoBehaviour
     private const int maxItemLevel = 5;
 
     [SerializeField]
-    private GameObject grenade;
-
-    [SerializeField]
-    private GameObject pistol;
+    private GameObject startWeapon;
 
     //테스트용 코드 나중에 삭제할것
     private Item item;
@@ -24,18 +21,14 @@ public class ItemManager : MonoBehaviour
     private void Awake()
     {
         DefaultList();
-        GameObject go = Instantiate(grenade, gameObject.transform);
-        GameObject p = Instantiate(pistol, gameObject.transform);
-        item = go.GetComponent<Item>();
-        temp = p.GetComponent<Item>();
-        LevelUpItem(item);
+        GetItem(startWeapon);
     }
 
     private void Update()
     {
         if(Input.GetKeyDown(KeyCode.G))
         {
-            LevelUpItem(item);
+            //LevelUpItem(item);
             //LevelUpItem(temp);
         }
     }

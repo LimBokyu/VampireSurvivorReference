@@ -58,6 +58,8 @@ MonoBehaviour:
   level: 0
   maxEXP: 0
   hp: 0
+  reduceDamage: 0
+  defense: 0
 --- !u!114 &2996340314967954701
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134,8 +136,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63ba2793f21b5f84daaf862cd610e9d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  grenade: {fileID: 9165457914416228244, guid: 0c32494e25f443c49a28043dcd1548e4, type: 3}
-  pistol: {fileID: 0}
+  startWeapon: {fileID: 0}
 --- !u!1 &2996340315285874403
 GameObject:
   m_ObjectHideFlags: 0

@@ -7,6 +7,10 @@ public class RewardList : MonoBehaviour
 {
     [SerializeField]
     private ItemData pistolData;
+    [SerializeField]
+    private ItemData grenadeData;
+    [SerializeField]
+    private ItemData chainLightningData;
 
     [SerializeField]
     private List<Reward> lowLevelRewards = new List<Reward>();
@@ -31,9 +35,9 @@ public class RewardList : MonoBehaviour
 
     public void UpdateList()
     {
-        GameManager.Instance.GetRewardManager().GetRewardList(lowLevelRewards, 0);
+        GameManager.Instance.GetRewardManager().GetRewardList(lowLevelRewards,    0);
         GameManager.Instance.GetRewardManager().GetRewardList(middleLevelRewards, 1);
-        GameManager.Instance.GetRewardManager().GetRewardList(highLevelRewards, 2);
+        GameManager.Instance.GetRewardManager().GetRewardList(highLevelRewards,   2);
     }
 
 
@@ -50,12 +54,14 @@ public class RewardList : MonoBehaviour
         middleLevelRewards.Add(new Reward(RewardType.Status,"Move Faster+",   "MoveSpeed + 20",       2, new RewardStatus(0, 0.2f, 0f, 0)));
         middleLevelRewards.Add(new Reward(RewardType.Status,"HP Plus+",       "HP + 20",              2, new RewardStatus(20, 0, 0f, 0)));
         middleLevelRewards.Add(new Reward(RewardType.Status,"Defense Up+",    "Player Defense + 20",  2, new RewardStatus(0, 0, 0f, 20)));
+        middleLevelRewards.Add(new Reward(RewardType.Item, "Grenade", "일정 거리를 날아가고 원형 피해를 주는 무기", 2, grenadeData));
     }
 
     private void SetHighLevelRewardList()
     {
         highLevelRewards.Add(new Reward(RewardType.Status,"HP Plus++",   "HP + 200", 3, new RewardStatus(200, 0, 0f, 0)));
         highLevelRewards.Add(new Reward(RewardType.Status,"금강불괴",     "입는 피해 10%감소", 3, new RewardStatus(0, 0, 10f, 0)));
+        highLevelRewards.Add(new Reward(RewardType.Item, "ChainLightning", "적을 타고다니며 연속 피해를 주는 무기", 3, chainLightningData));
     }
 
     public List<Reward> GetRewardCardList(int grade)

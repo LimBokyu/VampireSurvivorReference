@@ -48,6 +48,9 @@ public class HitFlash : MonoBehaviour
 
     public void Flash()
     {
+        if (!isActiveAndEnabled)
+            return;
+
         if (flashCoroutine != null)
         {
             StopCoroutine(flashCoroutine);
