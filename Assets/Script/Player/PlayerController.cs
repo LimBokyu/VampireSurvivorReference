@@ -136,6 +136,11 @@ public class PlayerController : MonoBehaviour
             PlayerGetDamaged(50);
         }
 
+        if(Input.GetKeyDown(KeyCode.O))
+        {
+            PlayerDead();
+        }
+
         if(Input.GetKeyDown(KeyCode.P))
         {
             // 레벨업 테스트용
@@ -171,7 +176,7 @@ public class PlayerController : MonoBehaviour
 
     private void PlayerDead()
     {
-
+        GameManager.Instance.GameOver();
     }
 
     private void GetMousePosition()
@@ -203,5 +208,10 @@ public class PlayerController : MonoBehaviour
         hp += recoverHP;
         if (hp >= maxhp)
             hp = maxhp;
+    }
+
+    public int GetPlayerLevel()
+    {
+        return level;
     }
 }

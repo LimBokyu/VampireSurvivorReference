@@ -20,6 +20,9 @@ public class GameManager : MonoBehaviour
     private SoundManager soundManager;
 
     [SerializeField]
+    private GameTimer gameTimer;
+
+    [SerializeField]
     private GameObject levelUpUI;
 
     [SerializeField]
@@ -31,9 +34,14 @@ public class GameManager : MonoBehaviour
     [SerializeField]
     private GameObject quitBox;
 
+    private ResultUI resultUI;
+
     private int round = 1;
 
-    private int[] killCounts = new int[] { 0, 0, 0, 0 };
+    private int level;
+    private float time;
+
+    private int killCounts;
 
     private void Awake()
     {
@@ -66,7 +74,8 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
-
+        GetResultData();
+        ShowResult();
     }
 
     public void SetTimeManager(TimeManager timeManager)
@@ -86,7 +95,12 @@ public class GameManager : MonoBehaviour
 
     public void StartGameButtonClicked()
     {
-        loadingScreen.StartLoading();
+        loadingScreen.StartLoading("GameScene");
+    }
+
+    public void BackToTitleButtonClicked()
+    {
+        loadingScreen.StartLoading("TitleScene");
     }
 
     public PlayerController GetPlayer()
@@ -162,9 +176,9 @@ public class GameManager : MonoBehaviour
         round++;
     }
 
-    public void InCreaseKillCount(int typeNum)
+    public void InCreaseKillCount()
     {
-        killCounts[typeNum]++;
+        killCounts++;
     }
 
     public SoundManager GetSoundManager()
@@ -172,5 +186,57 @@ public class GameManager : MonoBehaviour
         return soundManager;
     }
 
-    
+    public void SetGameTimer(GameTimer gt)
+    {
+        gameTimer = gt;
+    }
+
+    public void ShowResult()
+    {
+        timeManager.SetTimeScale(true);
+        GetResultData();
+        resultUI.gameObject.SetActive(true);
+        resultUI.ShowResult();
+    }
+
+    private void GetResultData()
+    {
+        time = gameTimer.GetGameOverTime();
+        level = player.GetPlayerLevel();
+    }
+
+    public int GetKillCount()
+    {
+        return killCounts;
+    }
+
+    public float GetGameOverTime()
+    {
+        return time;
+    }
+
+    public int GetPlayerLevel()
+    {
+        return level;
+    }
+
+    public void GetResultUI(ResultUI rui)
+    {
+        resultUI = rui;
+    }
+
+    public void Retry()
+    {
+        timeManager.SetTimeScale(false);
+        SetDefault();
+        loadingScreen.StartLoading("GameScene");
+    }
+
+    private void SetDefault()
+    {
+        round = 1;
+        killCounts = 0;
+        level = 0;
+        time = 0f;
+    }
 }

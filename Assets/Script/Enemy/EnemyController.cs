@@ -140,6 +140,7 @@ public class EnemyController : MonoBehaviour
             Instantiate(expObject, dropPoint, transform.rotation);
         }
 
+        GameManager.Instance.InCreaseKillCount();
         //오브젝트 풀에 적 반환
         pool.ReturnPoolObject(gameObject);
     }

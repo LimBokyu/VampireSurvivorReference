@@ -6552,9 +6552,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2133535537}
-        m_TargetAssemblyTypeName: LoadingScreen, Assembly-CSharp
-        m_MethodName: StartLoading
+      - m_Target: {fileID: 2133535542}
+        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_MethodName: BackToTitleButtonClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -7801,6 +7801,7 @@ MonoBehaviour:
   rewardManager: {fileID: 2133535540}
   optionManager: {fileID: 2133535538}
   soundManager: {fileID: 2133535545}
+  gameTimer: {fileID: 0}
   levelUpUI: {fileID: 0}
   loadingScreen: {fileID: 2133535537}
   rewardList: {fileID: 2133535544}

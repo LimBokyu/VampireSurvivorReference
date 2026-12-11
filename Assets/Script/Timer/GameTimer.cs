@@ -10,6 +10,11 @@ public class GameTimer : MonoBehaviour
     [SerializeField]
     private TextMeshProUGUI timerText;
 
+    private void Awake()
+    {
+        GameManager.Instance.SetGameTimer(this);
+    }
+
     void Update()
     {
         elapsedTime += Time.deltaTime;
@@ -17,10 +22,11 @@ public class GameTimer : MonoBehaviour
         int seconds = Mathf.FloorToInt(elapsedTime % 60);
 
         timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
+    }
 
-        if(minutes >= 30)
-        {
-            // 사신 등장
-        }
+
+    public float GetGameOverTime()
+    {
+        return elapsedTime;
     }
 }

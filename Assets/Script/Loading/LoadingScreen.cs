@@ -38,17 +38,17 @@ public class LoadingScreen : MonoBehaviour
         loadComplete = new WaitUntil(() => { return operation.isDone; });
     }
 
-    public void StartLoading()
+    public void StartLoading(string SceneName)
     {
         if (null == loadScene)
         {
-            loadScene = StartCoroutine(LoadStart());
+            loadScene = StartCoroutine(LoadStart(SceneName));
         }
     }
 
-    private IEnumerator LoadStart()
+    private IEnumerator LoadStart(string sceneName)
     {
-        string scenename = SceneManager.GetActiveScene().name == titleSceneName ? gameSceneName : titleSceneName;
+        string scenename = sceneName;
         fadeAnimator.Play("FadeOut");
         yield return waitAnimation;
         loadingBar.SetActive(true);
@@ -61,7 +61,7 @@ public class LoadingScreen : MonoBehaviour
 
     private IEnumerator LoadingProgressUpdate()
     {
-        while(true)
+        while(operation.isDone)
         {
             loadingSlider.value = operation.progress;
             yield return progressUpdatePeriod;
