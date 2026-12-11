@@ -1,6 +1,4 @@
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using UnityEngine;
 
@@ -15,11 +13,20 @@ public class RewardManager : MonoBehaviour
     [SerializeField]
     private List<Reward> lowLevelRewards;
 
+    private List<Reward> availableLowRewards;
+
     [SerializeField]
     private List<Reward> middleLevelRewards;
 
+    private List<Reward> availableMiddleRewards;
+
     [SerializeField]
     private List<Reward> highLevelRewards;
+
+    private List<Reward> availableHighRewards;
+
+    [SerializeField]
+    private List<Reward> specialRewards;
 
     [SerializeField]
     private GameObject leftReward;
@@ -41,13 +48,6 @@ public class RewardManager : MonoBehaviour
 
     private RewardPosition rewardPosition;
 
-    private void Awake()
-    {
-        lowLevelRewards = new List<Reward>();
-        middleLevelRewards = new List<Reward>();
-        highLevelRewards = new List<Reward>();
-    }
-
     public void SetItemManager(ItemManager manager)
     {
         itemManager = manager;
@@ -61,9 +61,6 @@ public class RewardManager : MonoBehaviour
         rewardCards.Add(rightReward);
 
         rewards.Clear();
-        rewards.Add(left);
-        rewards.Add(middle);
-        rewards.Add(right);
     }
 
     public void SetRewardPosition(GameObject reward, RewardPosition position)
@@ -97,6 +94,9 @@ public class RewardManager : MonoBehaviour
             case 2:
                 highLevelRewards = list;
                 break;
+            case 3:
+                specialRewards = list;
+                break;
             default:
                 break;
         }
@@ -104,50 +104,154 @@ public class RewardManager : MonoBehaviour
 
     private int RandomGrade()
     {
-        int randomleft = Random.Range(0, 100);
 
-        return randomleft == 99 ? 2 : randomleft < 99 && randomleft > 75 ? 1 : 0;
+        bool lowEmpty = availableLowRewards.Count == 0;
+        bool middleEmpty = availableMiddleRewards.Count == 0;
+        bool highEmpty = availableHighRewards.Count == 0;
+        int low = 65;
+        int middle = 30;
+        int high = 5;
+
+        int total = 0;
+        total += !lowEmpty ? low : 0;
+        total += !middleEmpty ? middle : 0;
+        total += !highEmpty ? high : 0;
+
+        if (total == 0)
+            return -1;
+
+        int random = Random.Range(0, total);
+
+        int boundary = 0;
+
+        if (!lowEmpty)
+        {
+            boundary += low;
+
+            if (random < boundary)
+                return 0;
+        }
+
+        if (!middleEmpty)
+        {
+            boundary += middle;
+
+            if (random < boundary)
+                return 1;
+        }
+
+        if (!highEmpty)
+        {
+            boundary += high;
+
+            if (random < boundary)
+                return 2;
+        }
+
+        return -1;
     }
+
+    private void CheckItemReward(List<Reward> origin, List<Reward> available)
+    {
+        for(int i = 0; i < origin.Count; i++)
+        {
+            if(origin[i].GetRewardType() == RewardType.Item)
+            {
+                Item ownedItem = itemManager.FindOwnedItem(origin[i].GetItemData());
+                if (ownedItem == null && !itemManager.HasEmptySlot())
+                {
+                    available.Remove(origin[i]);
+                }
+                else if (ownedItem != null && itemManager.IsItemMaxLevel(ownedItem))
+                {
+
+                    available.Remove(origin[i]);
+                }
+            }
+        }
+    }
+
+    private void CheckOwnItems()
+    {
+        availableLowRewards = new List<Reward>(lowLevelRewards);
+        availableMiddleRewards = new List<Reward>(middleLevelRewards);
+        availableHighRewards = new List<Reward>(highLevelRewards);
+
+        CheckItemReward(lowLevelRewards, availableLowRewards);
+        CheckItemReward(middleLevelRewards, availableMiddleRewards);
+        CheckItemReward(highLevelRewards, availableHighRewards);
+    }
+
+    private void SelectNormalRewards()
+    {
+        rewards.Clear();
+        int totalCount = availableLowRewards.Count
+                       + availableMiddleRewards.Count
+                       + availableHighRewards.Count;
+
+        if(totalCount >= 3)
+        {
+            while (rewards.Count < 3)
+            {
+                int grade = RandomGrade();
+                List<Reward> list = new List<Reward>();
+                switch (grade)
+                {
+                    case 0:
+                        list = availableLowRewards;
+                        break;
+                    case 1:
+                        list = availableMiddleRewards;
+                        break;
+                    case 2:
+                        list = availableHighRewards;
+                        break;
+                    default:
+                        break;
+                }
+                if (list.Count == 0)
+                    continue;
+
+                int random = Random.Range(0,list.Count);
+                if (rewards.Find(n => n.GetTitle() == list[random].GetTitle()) == null)
+                {
+                    rewards.Add(list[random]);
+                    list.Remove(list[random]);
+                }
+            }
+
+        }
+        else
+        {
+            for(int i = 0; i < availableLowRewards.Count; i++)
+            {
+                rewards.Add(availableLowRewards[i]);
+            }
+            for(int i = 0; i < availableMiddleRewards.Count; i++)
+            {
+                rewards.Add(availableMiddleRewards[i]);
+            }
+            for(int i = 0; i < availableHighRewards.Count; i++)
+            {
+                rewards.Add(availableHighRewards[i]);
+            }
+
+            while(rewards.Count < 3)
+            {
+                int random = Random.Range(0,specialRewards.Count);
+                rewards.Add(specialRewards[random]);
+            }
+        }
+    }
+
+    
 
     public void ShowReward()
     {
-        List<Reward> list = new List<Reward>();
-        while (true)
-        {
-            int leftgrade = RandomGrade();
-            int middlegrade = RandomGrade();
-            int rightgrade = RandomGrade();
+        CheckOwnItems();
+        SelectNormalRewards();
 
-            int[] grades = { leftgrade, middlegrade, rightgrade };
-
-            for (int index = 0; index < grades.Length; index++)
-            {
-                switch (grades[index])
-                {
-                    case 0:
-                        list = lowLevelRewards;
-                        break;
-                    case 1:
-                        list = middleLevelRewards;
-                        break;
-                    case 2:
-                        list = highLevelRewards;
-                        break;
-                }
-
-                int random = Random.Range(0, list.Count);
-                //Debug.Log(index);
-                rewards[index] = list[random];
-            }
-
-            bool hasDuplicates = rewards.Count != rewards.Distinct().Count();
-            if (hasDuplicates)
-                continue;
-            else
-                break;
-        }
-
-        for(int index=0; index < rewards.Count; index++)
+        for (int index=0; index < rewards.Count; index++)
         {
             rewardCards[index].GetComponent<RewardCard>().GetReward(rewards[index]);
         }

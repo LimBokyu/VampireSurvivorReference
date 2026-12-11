@@ -67,6 +67,14 @@ public class ItemManager : MonoBehaviour
         return searchItem;
     }
 
+    public Item FindOwnedItem(ItemData id)
+    {
+        if (id == null)
+            return null;
+        Item item = itemList.Find(n => n.GetItemData().itemID == id.itemID);
+        return item;
+    }
+
     public int GetItemLevel(Item item)
     {
         Item searchItem = FindItem(item);
@@ -118,6 +126,11 @@ public class ItemManager : MonoBehaviour
     public bool IsItemMaxLevel(Item item)
     {
         return maxItemLevel == GetItemLevel(item);
+    }
+
+    public bool HasEmptySlot()
+    {
+        return itemList.Count < listSize;
     }
 
     //아이템 레벨 업
