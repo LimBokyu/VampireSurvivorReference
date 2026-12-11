@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [System.Serializable]
-public enum RewardType { Status, Item }
+public enum RewardType { Status, Item, Special }
 public class Reward
 {
     private string title;

@@ -62,6 +62,9 @@ public class RewardCard : MonoBehaviour
                 ItemManager item = GameManager.Instance.GetPlayer().GetItemManager();
                 item.GetItem(rewardData.GetItemData().itemPrefab);
                 break;
+            case RewardType.Special:
+                GameManager.Instance.GetPlayer().PlayerGetSpecialReward();
+                break;
         }
 
         

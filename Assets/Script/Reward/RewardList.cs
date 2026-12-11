@@ -70,9 +70,7 @@ public class RewardList : MonoBehaviour
 
     private void SetSpecialRewardList()
     {
-        specialRewards.Add(new Reward(RewardType.Status, "체력 회복", "", 1, new RewardStatus(0, 0, 0, 0)));
-        specialRewards.Add(new Reward(RewardType.Status, "회복력 증가", "", 1, new RewardStatus(0, 0, 0, 0)));
-        specialRewards.Add(new Reward(RewardType.Status, "특별 보상", "", 1, new RewardStatus(0, 0, 0, 0)));
+        specialRewards.Add(new Reward(RewardType.Status, "응급 치료", "체력의 30%를 즉시 회복", 1, new RewardStatus(0, 0, 0, 0)));
     }
 
     public List<Reward> GetRewardCardList(int grade)

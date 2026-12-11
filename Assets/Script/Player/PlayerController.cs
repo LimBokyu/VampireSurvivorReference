@@ -133,7 +133,7 @@ public class PlayerController : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.I))
         {
-            EXPUp(50);
+            PlayerGetDamaged(50);
         }
 
         if(Input.GetKeyDown(KeyCode.P))
@@ -195,5 +195,13 @@ public class PlayerController : MonoBehaviour
         moveSpeed += status.GetMoveSpeed();
         defense += status.GetDefense();
         reduceDamage += status.GetReduceDamage();
+    }
+
+    public void PlayerGetSpecialReward()
+    {
+        int recoverHP = (int)(maxhp * 0.3f);
+        hp += recoverHP;
+        if (hp >= maxhp)
+            hp = maxhp;
     }
 }
