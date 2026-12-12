@@ -27,6 +27,8 @@ public class PlayerController : MonoBehaviour
     private Rigidbody rigid;
     private Animator anim;
     private bool banControl = false;
+
+    private bool isDead = false;
     
 
     [SerializeField]
@@ -51,6 +53,7 @@ public class PlayerController : MonoBehaviour
         autoAttack = GetComponent<PlayerAutoAttack>();
         controller = GetComponent<CharacterController>();
         itemManager = GetComponent<ItemManager>();
+        vital = GetComponent<PlayerVital>();
 
         GameManager.Instance.SetPlayerController(this);
         GameManager.Instance.SetItemManager(itemManager);
@@ -69,6 +72,7 @@ public class PlayerController : MonoBehaviour
         reduceDamage = 0;
         defense = 0;
         SetEXPUI();
+        vital.ChangeHPValue();
     }
 
     private void SetEXPUI()
@@ -100,11 +104,12 @@ public class PlayerController : MonoBehaviour
 
     public void PlayerGetDamaged(int damaged)
     {
-        damaged -= defense;
-
+        if (isDead)
+            return;
         int finalDamage = (int)(Mathf.Max(0, damaged - defense) * (1f - reduceDamage / 100f));
 
         hp -= finalDamage;
+        vital.ChangeHPValue();
 
         if (hp <= 0)
             PlayerDead();
@@ -176,6 +181,12 @@ public class PlayerController : MonoBehaviour
 
     private void PlayerDead()
     {
+        if (isDead)
+            return;
+
+        state = PlayerState.daed;
+        isDead = true;
+
         GameManager.Instance.GameOver();
     }
 
@@ -200,6 +211,7 @@ public class PlayerController : MonoBehaviour
         moveSpeed += status.GetMoveSpeed();
         defense += status.GetDefense();
         reduceDamage += status.GetReduceDamage();
+        vital.ChangeHPValue();
     }
 
     public void PlayerGetSpecialReward()
@@ -208,10 +220,22 @@ public class PlayerController : MonoBehaviour
         hp += recoverHP;
         if (hp >= maxhp)
             hp = maxhp;
+
+        vital.ChangeHPValue();
     }
 
     public int GetPlayerLevel()
     {
         return level;
+    }
+
+    public int GetPlayerMaxHP()
+    {
+        return maxhp;
+    }
+
+    public int GetPlayerHP()
+    {
+        return hp;
     }
 }

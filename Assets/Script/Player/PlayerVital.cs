@@ -9,10 +9,6 @@ public class PlayerVital : MonoBehaviour
     [SerializeField]
     private Slider hpBarSlider;
 
-    [SerializeField]
-    private int playerHP;
-    private int playerMaxHP;
-
     private bool invincible = false;
 
     [SerializeField]
@@ -30,21 +26,9 @@ public class PlayerVital : MonoBehaviour
     private void Awake()
     {
         flash = GetComponent<HitFlash>();
-        SettingDefaultHP();
+        playerController = GetComponent<PlayerController>();
     }
 
-    private void SettingDefaultHP()
-    {
-        playerHP = 500;
-        playerMaxHP = 500;
-        ChangeMaxHP(playerMaxHP);
-        hpBarSlider.value = playerHP;
-    }
-
-    private void Start()
-    {
-        playerController = GameManager.Instance.GetPlayer();
-    }
     private void LateUpdate()
     {
         FollowPlayer();
@@ -55,19 +39,10 @@ public class PlayerVital : MonoBehaviour
         //transform.position = Camera.main.WorldToScreenPoint(playerController.gameObject.transform.position - offset);
     }
 
-    public void SetCurrentHP()
+    public void ChangeHPValue()
     {
-        
-    }
-
-    public void ChangeMaxHP(float value)
-    {
-        hpBarSlider.maxValue = value;
-    }
-
-    public void GetDamaged(int damage)
-    {
-        playerHP -= damage;
+        hpBarSlider.maxValue = playerController.GetPlayerMaxHP();
+        hpBarSlider.value = playerController.GetPlayerHP();
     }
 
     private IEnumerator InvinsibleCoroutine()
@@ -77,15 +52,6 @@ public class PlayerVital : MonoBehaviour
         invincible = false;
     }
 
-    private void PlayerGetDamaged(int damage)
-    {
-        playerHP -= damage;
-        hpBarSlider.value = playerHP;
-        if(playerHP <= 0)
-        {
-            GameManager.Instance.GameOver();
-        }
-    }
 
     private void OnTriggerStay(Collider other)
     {
@@ -96,8 +62,8 @@ public class PlayerVital : MonoBehaviour
         if (ec != null)
         {
             invincible = true;
-            PlayerGetDamaged(ec.GetAttackDamage());
             flash.Flash();
+            playerController.PlayerGetDamaged(ec.GetAttackDamage());
             //Debug.Log("Player Get Damaged!");
             if (InvincibilityCoroutine == null)
             {
