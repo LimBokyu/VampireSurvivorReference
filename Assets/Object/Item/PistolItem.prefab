@@ -49,3 +49,4 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 512
   pool: {fileID: 0}
+  shootSound: {fileID: 8300000, guid: bd139971692376b469d7f9bf28b6c867, type: 3}

@@ -22,6 +22,9 @@ public class Pistol : Item
     [SerializeField]
     private BulletPool pool;
 
+    [SerializeField]
+    private AudioClip shootSound;
+
     public override void AutoAttack()
     {
         if(burst == null)   
@@ -140,6 +143,8 @@ public class Pistol : Item
         GameObject go = pool.GetPoolObject();
         Bullet bc = go.GetComponent<Bullet>();
 
+        //사운드 매니저에서 발사음 출력
+        SoundManager.Instance.PlaySFX(shootSound);
         //가져온 오브젝트를 Player위치로 이동시키고 방향과 관통력 데미지 설정후 쿨타임ON
         go.transform.position = gameObject.transform.position;
         bc.SetDirection(shootDir);

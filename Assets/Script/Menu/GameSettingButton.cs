@@ -13,6 +13,5 @@ public class GameSettingButton : MonoBehaviour
     {
         optionsMenu.SetActive(false);
         gameSetting.SetActive(true);
-        Debug.Log("°«´ï");
     }
 }
