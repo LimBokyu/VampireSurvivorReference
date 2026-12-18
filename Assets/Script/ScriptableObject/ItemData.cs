@@ -16,4 +16,6 @@ public class ItemData : ScriptableObject
     public Sprite icon;
 
     public float attackInterval;
+
+    public ObjectPoolType poolType;
 }

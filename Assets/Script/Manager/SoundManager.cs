@@ -70,6 +70,7 @@ public class SoundManager : MonoBehaviour
     private void Start()
     {
         SettingPlayerPrefs();
+        ChangeBGM(titleBGM);
     }
 
     private void SettingPlayerPrefs()

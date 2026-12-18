@@ -14,6 +14,8 @@ public class EnemyController : MonoBehaviour
     //private NavMeshAgent navAgent;
     private EnemyPool pool;
 
+    private EXPPool expPool;
+
     private int enemyVital;
     private float dropYpoint = 1.0f;
 
@@ -53,6 +55,7 @@ public class EnemyController : MonoBehaviour
         SetEnemyValue();
         anim.SetBool("isMoving", true);
         player = GameManager.Instance.GetPlayer();
+        expPool = null;
     }
 
     // 적 세부사항 세팅
@@ -137,7 +140,12 @@ public class EnemyController : MonoBehaviour
         //90% 확률로 경험치 아이템 생성
         if (random <= 8)
         {
-            Instantiate(expObject, dropPoint, transform.rotation);
+            expPool = player.GetPoolManager().GetObjectPool(ObjectPoolType.EXP).GetComponent<EXPPool>(); ;
+            GameObject go = expPool.GetEXPObject();
+            EXPObject exp = go.GetComponent<EXPObject>();
+            exp.SetPool(expPool);
+            go.transform.position = dropPoint;
+            exp.SetFirstPosition(dropPoint);
         }
 
         GameManager.Instance.InCreaseKillCount();

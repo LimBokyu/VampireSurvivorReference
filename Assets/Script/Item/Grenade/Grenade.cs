@@ -8,6 +8,9 @@ public class Grenade : Item
     [SerializeField]
     private GameObject grenade;
 
+    [SerializeField]
+    private GrenadePool pool;
+
     int dirNum = 0;
 
     //레벨 별 공격 구현
@@ -144,12 +147,20 @@ public class Grenade : Item
         }
     }
 
+    public override void GetPoolComponent()
+    {
+        GameObject go = GetPoolObject();
+        pool = go.GetComponent<GrenadePool>();
+    }
+
     private void SpawnGrenade(Vector3 dir)
     {
         //오브젝트 풀 미적용 임시구현
-        GameObject go = Instantiate(grenade, this.transform.position, grenade.transform.rotation);
+        GameObject go = pool.GetPoolObject(ObjectType.Grenade);
         GrenadeProjectile gp = go.GetComponent<GrenadeProjectile>();
+        go.transform.position = GameManager.Instance.GetPlayer().gameObject.transform.position;
         gp.GetItemLevel(itemLevel);
+        gp.SetObjectPool(pool);
         go.transform.forward = dir.normalized;
     }
 }

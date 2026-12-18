@@ -38,20 +38,12 @@ public class EnemySpawner : MonoBehaviour
     private void Awake()
     {
         SetEnemyList();
-        spawnCoroutine = StartCoroutine(EnemySpawn());
-    }
-
-    private void Update()
-    {
-        if(Input.GetKeyDown(KeyCode.P))
-        {
-            SpawnEnemy();
-        }
+        StartSpawn();
     }
 
     public void StartSpawn()
     {
-        
+        spawnCoroutine = StartCoroutine(EnemySpawn());
     }
 
     private void SetEnemyList()
@@ -91,8 +83,8 @@ public class EnemySpawner : MonoBehaviour
     {
         while (true)
         {
-            SpawnEnemy();
             yield return spawnTimer;
+            SpawnEnemy();
         }
     }
 }

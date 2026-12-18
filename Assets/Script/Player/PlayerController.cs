@@ -17,7 +17,7 @@ public class PlayerController : MonoBehaviour
     private Slider expUI;
 
     [SerializeField]
-    private PlayerAutoAttack autoAttack = null;
+    private PoolManager pool;
 
     private CharacterController controller = null;
     private ItemManager itemManager = null;  
@@ -50,7 +50,6 @@ public class PlayerController : MonoBehaviour
         rigid = GetComponent<Rigidbody>();
         //anim = GetComponent<Animator>();
         anim = GetComponentInChildren<Animator>();
-        autoAttack = GetComponent<PlayerAutoAttack>();
         controller = GetComponent<CharacterController>();
         itemManager = GetComponent<ItemManager>();
         vital = GetComponent<PlayerVital>();
@@ -237,5 +236,10 @@ public class PlayerController : MonoBehaviour
     public int GetPlayerHP()
     {
         return hp;
+    }
+
+    public PoolManager GetPoolManager()
+    {
+        return pool;
     }
 }

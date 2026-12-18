@@ -19,3 +19,4 @@ MonoBehaviour:
   itemName: Grenade
   icon: {fileID: 0}
   attackInterval: 2
+  poolType: 2

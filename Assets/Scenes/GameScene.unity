@@ -2788,6 +2788,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 735803231}
+  - component: {fileID: 735803232}
   m_Layer: 0
   m_Name: ObjectPool
   m_TagString: Untagged
@@ -2806,10 +2807,28 @@ Transform:
   m_LocalPosition: {x: 0, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1729305780}
+  - {fileID: 843243418}
+  - {fileID: 1102078914}
   m_Father: {fileID: 0}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &735803232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 735803230}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ac796a953412154ebc1e7a5a0b0b1d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bulletPool: {fileID: 843243417}
+  grenadePool: {fileID: 1729305779}
+  EXPPool: {fileID: 1102078913}
 --- !u!1 &749376628
 GameObject:
   m_ObjectHideFlags: 0
@@ -3375,6 +3394,53 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 831761659}
   m_CullTransparentMesh: 1
+--- !u!1 &843243417
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 843243418}
+  - component: {fileID: 843243419}
+  m_Layer: 0
+  m_Name: BulletPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &843243418
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 843243417}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 735803231}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &843243419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 843243417}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e832b67c0d3a9fd49af02caf2127e900, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  listSize: 10
+  bullet: {fileID: 6539287471709978558, guid: 759f8094cfa3aab458e26c5e89f5ba99, type: 3}
+  objectParent: {fileID: 843243418}
 --- !u!1 &855431960
 GameObject:
   m_ObjectHideFlags: 0
@@ -4238,6 +4304,52 @@ Transform:
   m_Father: {fileID: 351333007}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1102078913
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1102078914}
+  - component: {fileID: 1102078915}
+  m_Layer: 0
+  m_Name: EXPPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1102078914
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1102078913}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 735803231}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1102078915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1102078913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01102f9e687a9064e8fe3bec19820807, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  EXP: {fileID: 4547147514856955720, guid: 8915457c87077cb4bb705709d94fc5a8, type: 3}
+  poolParents: {fileID: 1102078914}
 --- !u!1001 &1132869763
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6459,12 +6571,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sfxSource: {fileID: 0}
   bgmSource: {fileID: 0}
+  titleBGM: {fileID: 0}
+  gameBGM: {fileID: 0}
   sfxVolume: 0
   bgmVolume: 0
-  sfxSlider: {fileID: 0}
-  bgmSlider: {fileID: 0}
-  sfxMute: {fileID: 0}
-  bgmMute: {fileID: 0}
+  audioMixer: {fileID: 0}
 --- !u!114 &1702943099
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6575,6 +6686,53 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 10
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1729305779
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1729305780}
+  - component: {fileID: 1729305781}
+  m_Layer: 0
+  m_Name: GrenadePool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1729305780
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1729305779}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 735803231}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1729305781
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1729305779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c21553ad40e34f945b388443e0678b76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  grenade: {fileID: 7209417620919649187, guid: e87710efb2e056e469bd61cc8e2b82b5, type: 3}
+  explosionParticle: {fileID: 1742013225946848, guid: 5b8e6e749f96008459c268706a985f61, type: 3}
+  poolParents: {fileID: 1729305780}
 --- !u!1 &1762795999
 GameObject:
   m_ObjectHideFlags: 0
@@ -8576,6 +8734,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 3908219401765779113, guid: 7ca051f317670f749ae462e4aaf9b2ef, type: 3}
     - target: {fileID: 1544761422, guid: d7d89096dc1786347ae86538dcf40aac, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 2996340316510610784}
+    - target: {fileID: 1544761422, guid: d7d89096dc1786347ae86538dcf40aac, type: 3}
       propertyPath: grenade
       value: 
       objectReference: {fileID: 1420591123185192449, guid: 85093f56314b35d45b2af66eb8f3b89f, type: 3}
@@ -8587,6 +8749,10 @@ PrefabInstance:
       propertyPath: hpBarSlider
       value: 
       objectReference: {fileID: 1087514596}
+    - target: {fileID: 2996340314967954705, guid: d7d89096dc1786347ae86538dcf40aac, type: 3}
+      propertyPath: pool
+      value: 
+      objectReference: {fileID: 735803232}
     - target: {fileID: 2996340314967954705, guid: d7d89096dc1786347ae86538dcf40aac, type: 3}
       propertyPath: expUI
       value: 
@@ -8645,6 +8811,17 @@ PrefabInstance:
       objectReference: {fileID: 735803231}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d7d89096dc1786347ae86538dcf40aac, type: 3}
+--- !u!114 &2996340316510610784 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2996340314967954705, guid: d7d89096dc1786347ae86538dcf40aac, type: 3}
+  m_PrefabInstance: {fileID: 2996340316510610783}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544761420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4745a754abf7694bb5c57a0b8ff8b54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &8656185576777885923
 PrefabInstance:
   m_ObjectHideFlags: 0

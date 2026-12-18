@@ -29,6 +29,8 @@ public class GrenadeProjectile : MonoBehaviour
     [SerializeField]
     private float explosionRange;
 
+    private GrenadePool pool;
+
     private void OnEnable()
     {
         SetDefault(); 
@@ -50,6 +52,11 @@ public class GrenadeProjectile : MonoBehaviour
             case GrenadeState.explosion:
                 break;
         }
+    }
+
+    public void SetObjectPool(GrenadePool pool)
+    {
+        this.pool = pool;
     }
 
     private void MovingGrenade()
@@ -87,10 +94,10 @@ public class GrenadeProjectile : MonoBehaviour
             }
         }
 
-        Instantiate(explosion, transform.position, transform.rotation);
+        GameObject go = pool.GetPoolObject(ObjectType.Particle);
 
         //이 오브젝트를 파괴 <- 이후 오브젝트 풀로 변경할 예정 <임시 구현>
-        Destroy(gameObject);
+        pool.ReturnObject(gameObject);
     }
 
     //itemLevel에 따른 데미지 변경

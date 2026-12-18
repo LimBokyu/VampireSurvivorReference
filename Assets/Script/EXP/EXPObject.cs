@@ -22,16 +22,22 @@ public class EXPObject : MonoBehaviour
 
     private Vector3 firstPosition;
 
+    private EXPPool pool;
+
     private float lerp = 0f;
 
-    private void Awake()
+
+    private void OnEnable()
     {
-        state = expState.drop;
-        firstPosition = transform.position;
+        SetDefault();
     }
-    private void Start()
+
+    private void SetDefault()
     {
         dropEXP = StartCoroutine(DropEXP());
+        state = expState.drop;
+        player = null;
+        lerp = 0f;
     }
 
     private void Update()
@@ -71,7 +77,18 @@ public class EXPObject : MonoBehaviour
     private IEnumerator DropEXP()
     {
         yield return destroyTimer;
-        Destroy(gameObject);
+        pool.ReturnObject(gameObject);
+        //Destroy(gameObject);
+    }
+
+    public void SetFirstPosition(Vector3 pos)
+    {
+        firstPosition = pos;
+    }
+
+    public void SetPool(EXPPool pool)
+    {
+        this.pool = pool;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -80,7 +97,8 @@ public class EXPObject : MonoBehaviour
         {
             other.gameObject.GetComponentInParent<PlayerController>().EXPUp(expPoint);
 
-            Destroy(gameObject, 0.1f);
+            pool.ReturnObject(gameObject);
+            //Destroy(gameObject, 0.1f);
         }
     }
 }

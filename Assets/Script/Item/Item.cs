@@ -15,6 +15,10 @@ public class Item : MonoBehaviour
     private float attackTimer = 0f;
 
     private bool isAutoAttack = false;
+
+    private ObjectPoolType poolType;
+
+    private GameObject poolObject;
    
 
     private void Awake()
@@ -33,6 +37,7 @@ public class Item : MonoBehaviour
             return;
         itemName = itemData.itemName;
         attackInterval = itemData.attackInterval;
+        poolType = itemData.poolType;
     }
 
     //자동 공격 로직
@@ -70,6 +75,11 @@ public class Item : MonoBehaviour
 
     }
 
+    virtual public void GetPoolComponent()
+    {
+
+    }
+
     public ItemData GetItemData()
     {
         return itemData;
@@ -78,6 +88,12 @@ public class Item : MonoBehaviour
     public bool isMaxLevel()
     {
         return itemLevel >= maxItemLevel;
+    }
+
+    public void SetPoolObject(GameObject pool)
+    {
+        poolObject = pool;
+        GetPoolComponent();
     }
 
     //레벨 업
@@ -94,11 +110,17 @@ public class Item : MonoBehaviour
         }
     }
 
-    
+    public GameObject GetPoolObject()
+    {
+        return poolObject;
+    }
 
     public string GetItemName()
     { return itemName; }
 
     public int GetItemLevel()
     { return itemLevel; }
+
+    public ObjectPoolType GetObjectPoolType()
+    { return poolType; }
 }

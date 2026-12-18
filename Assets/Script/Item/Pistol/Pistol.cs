@@ -49,7 +49,6 @@ public class Pistol : Item
 
     public override void ChangeState()
     {
-        SetObjectPool();
         switch (itemLevel)
         {
             case 1:
@@ -81,9 +80,12 @@ public class Pistol : Item
                 break;
         }
     }
-    public void SetObjectPool()
+
+    public override void GetPoolComponent()
     {
-        pool = gameObject.GetComponentInParent<BulletPool>();
+        GameObject go = GetPoolObject();
+        Debug.Log($"Pistol Pool Object: {go}");
+        pool = go.GetComponent<BulletPool>();
     }
 
     //적이 공격 범위 내로 들어왔는지 확인하여 기본공격의 방향을 설정하는 함수

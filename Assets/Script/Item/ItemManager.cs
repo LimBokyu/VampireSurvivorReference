@@ -13,11 +13,9 @@ public class ItemManager : MonoBehaviour
     [SerializeField]
     private GameObject startWeapon;
 
-    //테스트용 코드 나중에 삭제할것
-    private Item item;
-    private Item temp;
+    [SerializeField]
+    private PlayerController player;
 
-    //테스트용 코드 나중에 삭제할것
     private void Awake()
     {
         DefaultList();
@@ -48,6 +46,7 @@ public class ItemManager : MonoBehaviour
                 return;
             GameObject go = Instantiate(itemGO, gameObject.transform);
             Item levelUpItem = go.GetComponent<Item>();
+            ObjectPoolSetting(levelUpItem);
             LevelUpItem(levelUpItem);
         }
         else
@@ -64,6 +63,7 @@ public class ItemManager : MonoBehaviour
             return null;
 
         Item searchItem = itemList.Find(n => n.GetItemData().itemID == item.GetItemData().itemID);
+
         return searchItem;
     }
 
@@ -131,6 +131,16 @@ public class ItemManager : MonoBehaviour
     public bool HasEmptySlot()
     {
         return itemList.Count < listSize;
+    }
+
+    private void ObjectPoolSetting(Item item)
+    {
+        if(item.GetItemData().poolType != ObjectPoolType.None)
+        {
+            PoolManager pool = player.GetPoolManager();
+            GameObject poolObject = pool.GetObjectPool(item.GetItemData().poolType);
+            item.SetPoolObject(poolObject);
+        }
     }
 
     //아이템 레벨 업

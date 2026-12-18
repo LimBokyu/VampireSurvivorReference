@@ -19,3 +19,4 @@ MonoBehaviour:
   itemName: Pistol
   icon: {fileID: 0}
   attackInterval: 1
+  poolType: 1
