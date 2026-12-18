@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Explosion : MonoBehaviour
 {
+    [SerializeField]
     private ParticleSystem particle;
 
     private GrenadePool pool;
@@ -19,5 +20,10 @@ public class Explosion : MonoBehaviour
     public void SetObjectPool(GrenadePool pool)
     {
         this.pool = pool;
+    }
+
+    public void StartParticle()
+    {
+        particle.Play();
     }
 }

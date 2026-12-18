@@ -4785,6 +4785,7 @@ GameObject:
   - component: {fileID: 4389029538297518}
   - component: {fileID: 198694502634222740}
   - component: {fileID: 199642119402857292}
+  - component: {fileID: -7582487182182850107}
   m_Layer: 0
   m_Name: Explosion01
   m_TagString: Untagged
@@ -9558,3 +9559,16 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &-7582487182182850107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1742013225946848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cae177a2d6e7764a9d3a4c491f3e18c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  particle: {fileID: 198694502634222740}

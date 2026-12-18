@@ -95,7 +95,10 @@ public class GrenadeProjectile : MonoBehaviour
         }
 
         GameObject go = pool.GetPoolObject(ObjectType.Particle);
-
+        go.transform.position = transform.position;
+        Explosion e = go.GetComponent<Explosion>();
+        e.SetObjectPool(pool);
+        e.StartParticle();
         //이 오브젝트를 파괴 <- 이후 오브젝트 풀로 변경할 예정 <임시 구현>
         pool.ReturnObject(gameObject);
     }
